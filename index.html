@@ -4,18 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Suporte fino — modelo 3D</title>
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#080b10;color:#f5f7fb;overflow:hidden}.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(circle at 50% 30%,#1c2d43 0,#0b1018 48%,#06080c 100%)}header{padding:18px 18px 8px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;z-index:2}h1{font-size:clamp(20px,5vw,34px);margin:0 0 4px}p{margin:0;color:#aab5c4;font-size:14px}.badge{background:#123724;border:1px solid #276e47;color:#72e8a2;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;white-space:nowrap}model-viewer{width:100%;height:100%;min-height:430px;--poster-color:transparent;outline:none}.hint{position:absolute;left:50%;top:105px;transform:translateX(-50%);background:#0c121bd9;border:1px solid #2d3c50;border-radius:999px;padding:8px 12px;color:#c8d5e5;font-size:12px;pointer-events:none;animation:fade 1s 5s forwards;z-index:3}@keyframes fade{to{opacity:0}}footer{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{border:1px solid #26364a;background:#101722;color:#b8c5d5;border-radius:12px;padding:8px 10px;font-size:12px}.chip b{color:#fff}.load{display:flex;align-items:center;justify-content:center;height:100%;color:#9baabd}model-viewer:not(:defined){display:none}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#080b10;color:#f5f7fb;overflow:hidden}.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(circle at 50% 38%,#1c2d43 0,#0b1018 52%,#06080c 100%)}header{padding:18px 18px 8px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;z-index:2}h1{font-size:clamp(20px,5vw,34px);margin:0 0 4px}p{margin:0;color:#aab5c4;font-size:14px}.badge{background:#123724;border:1px solid #276e47;color:#72e8a2;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;white-space:nowrap}.viewer{min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}.spin{display:block;width:min(100%,760px);height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 20px 32px #000a)}.hint{position:absolute;left:50%;top:105px;transform:translateX(-50%);background:#0c121bd9;border:1px solid #2d3c50;border-radius:999px;padding:8px 12px;color:#c8d5e5;font-size:12px;pointer-events:none;z-index:3}footer{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chip{border:1px solid #26364a;background:#101722;color:#b8c5d5;border-radius:12px;padding:8px 10px;font-size:12px}.chip b{color:#fff}
 </style>
 </head>
 <body>
 <main class="app">
  <header><div><h1>Suporte fino para encosto</h1><p>V0.1 baseada no desenho do FAGUITAL</p></div><span class="badge">MODELO 3D</span></header>
- <div class="hint">Arraste para girar • pinça para aproximar</div>
- <model-viewer src="https://raw.githubusercontent.com/02-tech/faguital.com.br/main/modelos/suporte_encosto_v01.glb" alt="Modelo 3D do suporte fino para encosto de carro" camera-controls auto-rotate auto-rotate-delay="700" rotation-per-second="18deg" shadow-intensity="1.4" shadow-softness="0.8" exposure="1.2" environment-image="neutral" interaction-prompt="auto" camera-orbit="35deg 58deg 125%" min-camera-orbit="auto auto 65%" max-camera-orbit="auto auto 250%">
-   <div slot="poster" class="load">Carregando o modelo 3D…</div>
- </model-viewer>
+ <div class="hint">Visualização 360° automática</div>
+ <section class="viewer"><img class="spin" src="https://raw.githubusercontent.com/02-tech/faguital.com.br/main/modelos/suporte_encosto_v01_360.webp?v=2" alt="Modelo do suporte girando em 360 graus"></section>
  <footer><span class="chip"><b>158 × 111 × 18 mm</b></span><span class="chip">Pinos: <b>12 mm</b></span><span class="chip">Distância: <b>140 mm</b></span><span class="chip"><b>PETG</b></span></footer>
 </main>
 </body>
