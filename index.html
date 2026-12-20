@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suporte fino para placas no encosto</title>
+<style>
+:root{--bg:#0b0e13;--panel:#141922;--line:#293241;--ink:#f4f7fb;--muted:#9ca8b8;--blue:#35a7ff;--green:#44d18b;--metal:#c8d0d9;--part:#222b37}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#18202c 0,#0b0e13 48%);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;padding:18px}
+.app{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}.top h1{font-size:clamp(22px,4vw,38px);margin:0 0 6px}.top p{margin:0;color:var(--muted)}.badge{white-space:nowrap;border:1px solid #286647;background:#123324;color:#75eba7;padding:8px 12px;border-radius:999px;font-weight:800}
+.grid{display:grid;grid-template-columns:1.7fr .8fr;gap:14px}.card{background:rgba(20,25,34,.94);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px #0007}.visual{padding:14px;min-height:530px}.panel{padding:18px}.panel h2{font-size:17px;margin:0 0 14px}
+svg{width:100%;height:auto;display:block}.seat{fill:#202833;stroke:#445064;stroke-width:2}.leather{fill:url(#leather);stroke:#4c5768;stroke-width:2}.rod{fill:url(#steel)}.part{fill:var(--part);stroke:#4d6078;stroke-width:2}.clip{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round}.blade{fill:#273342;stroke:var(--blue);stroke-width:1.7}.plate{fill:#f5f7fa;stroke:#c8d0da;stroke-width:2}.shadow{filter:drop-shadow(0 8px 8px #0008)}.label{fill:#e8eef6;font-size:14px;font-weight:750}.sub{fill:#94a2b5;font-size:12px}.dim{stroke:#66bdff;stroke-width:1.5;stroke-dasharray:4 4}.call{fill:#10151d;stroke:#364459;stroke-width:1.4}
+.controls{display:grid;gap:15px}.control label{display:flex;justify-content:space-between;color:#dce3ed;font-size:13px;margin-bottom:7px}.control output{color:#75c8ff;font-weight:800}input[type=range]{width:100%;accent-color:var(--blue)}
+.steps{display:grid;gap:9px;margin-top:17px}.step{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;color:#cbd4df;font-size:13px}.n{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#202b38;color:#67c3ff;font-weight:900}.note{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;line-height:1.5}.ok{color:#65e3a0;font-weight:800}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.visual{min-height:auto}.top{display:block}.badge{display:inline-block;margin-top:12px}}
+</style>
+</head>
+<body>
+<main class="app">
+ <header class="top"><div><h1>Suporte fino para duas placas</h1><p>Conceito: lâmina única + dois encaixes em “C” nos pinos do encosto.</p></div><div class="badge">Pouco filamento</div></header>
+ <section class="grid">
+  <article class="card visual">
+   <svg viewBox="0 0 760 520" role="img" aria-label="Visualização do suporte no encosto do carro">
+    <defs>
+     <linearGradient id="steel" x1="0" x2="1"><stop stop-color="#727d88"/><stop offset=".25" stop-color="#f5f7fa"/><stop offset=".55" stop-color="#a6b0b9"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#68737d"/></linearGradient>
+     <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343e4b"/><stop offset="1" stop-color="#181e26"/></linearGradient>
+    </defs>
+    <text x="22" y="28" class="label">VISTA TRASEIRA</text>
+    <rect x="105" y="82" width="430" height="125" rx="48" class="leather shadow"/>
+    <rect x="145" y="202" width="350" height="280" rx="70" class="seat"/>
+    <g id="mount">
+      <rect id="rodL" x="226" y="190" width="18" height="102" rx="8" class="rod"/>
+      <rect id="rodR" x="396" y="190" width="18" height="102" rx="8" class="rod"/>
+      <path id="clipL" d="M234 251 a18 18 0 1 0 0 36" class="clip"/>
+      <path id="clipR" d="M404 251 a18 18 0 1 0 0 36" class="clip"/>
+      <rect id="blade" x="210" y="261" width="220" height="34" rx="7" class="blade shadow"/>
+      <rect x="187" y="285" width="125" height="126" rx="15" class="plate shadow"/>
+      <rect x="328" y="285" width="125" height="126" rx="15" class="plate shadow"/>
+      <g transform="translate(221 319)" fill="none" stroke="#171c24" stroke-width="6"><path d="M0 30c20-20 43-20 63 0M10 41c14-13 28-13 43 0M23 53c6-6 12-6 18 0"/><circle cx="32" cy="68" r="5" fill="#171c24" stroke="none"/></g>
+      <g transform="translate(356 312)" fill="#171c24"><rect width="18" height="18"/><rect x="54" width="18" height="18"/><rect y="54" width="18" height="18"/><path d="M26 0h10v10H26zM42 8h8v14h-8zM24 22h12v12H24zM42 30h18v8H42zM22 42h10v18H22zM38 45h8v9h-8zM52 48h20v10H52zM36 62h12v10H36z"/></g>
+      <line id="dimLine" x1="235" y1="232" x2="405" y2="232" class="dim"/><text id="spacingText" x="320" y="225" text-anchor="middle" class="sub">140 mm entre pinos</text>
+    </g>
+    <g transform="translate(570 82)">
+      <rect width="166" height="400" rx="18" class="call"/>
+      <text x="18" y="30" class="label">VISTA LATERAL</text>
+      <rect x="37" y="65" width="105" height="74" rx="28" class="leather"/>
+      <rect x="50" y="137" width="80" height="250" rx="35" class="seat"/>
+      <rect x="80" y="130" width="12" height="106" rx="5" class="rod"/>
+      <path d="M85 194a15 15 0 1 1 0 30" class="clip"/>
+      <rect x="89" y="203" width="8" height="74" rx="3" class="blade"/>
+      <rect x="96" y="244" width="44" height="95" rx="7" class="plate"/>
+      <line x1="104" y1="145" x2="104" y2="197" class="dim"/>
+      <text x="18" y="366" class="sub">O anel fica atrás do pino.</text>
+      <text x="18" y="383" class="sub">Só a lâmina fina ocupa</text><text x="18" y="398" class="sub">o vão do encosto.</text>
+    </g>
+    <text x="22" y="503" class="sub">Visual conceitual — medidas ajustáveis antes da impressão final.</text>
+   </svg>
+  </article>
+  <aside class="card panel">
+   <h2>Ajustar o conceito</h2>
+   <div class="controls">
+    <div class="control"><label>Distância entre pinos <output id="spaceOut">140 mm</output></label><input id="space" type="range" min="110" max="180" value="140"></div>
+    <div class="control"><label>Diâmetro dos pinos <output id="diaOut">12 mm</output></label><input id="dia" type="range" min="10" max="14" step="1" value="12"></div>
+    <div class="control"><label>Espessura da lâmina <output id="thickOut">2.4 mm</output></label><input id="thick" type="range" min="1.8" max="4" step=".2" value="2.4"></div>
+   </div>
+   <div class="steps">
+    <div class="step"><span class="n">1</span><span>Levanta ligeiramente o encosto.</span></div>
+    <div class="step"><span class="n">2</span><span>Pressiona os dois anéis em “C” nos pinos.</span></div>
+    <div class="step"><span class="n">3</span><span>Abaixa o encosto novamente.</span></div>
+    <div class="step"><span class="n">4</span><span>Cola as placas na base plana.</span></div>
+   </div>
+   <p class="note"><span class="ok">Peça proposta:</span> PETG, corpo único, entrada dos anéis chanfrada e cantos arredondados. A área azul representa toda a peça impressa.</p>
+  </aside>
+ </section>
+</main>
+<script>
+const space=document.querySelector('#space'),dia=document.querySelector('#dia'),thick=document.querySelector('#thick');
+function update(){
+ const s=+space.value, d=+dia.value, t=+thick.value;
+ spaceOut.value=s+' mm'; diaOut.value=d+' mm'; thickOut.value=t.toFixed(1)+' mm';
+ const px=s*1.2, cx=320, lx=cx-px/2, rx=cx+px/2;
+ rodL.setAttribute('x',lx-d*.75); rodR.setAttribute('x',rx-d*.75);
+ clipL.setAttribute('d',`M${lx} 251 a18 18 0 1 0 0 36`); clipR.setAttribute('d',`M${rx} 251 a18 18 0 1 0 0 36`);
+ blade.setAttribute('x',lx-25); blade.setAttribute('width',rx-lx+50); blade.setAttribute('height',24+t*4);
+ dimLine.setAttribute('x1',lx); dimLine.setAttribute('x2',rx); spacingText.textContent=s+' mm entre pinos';
+}
+[space,dia,thick].forEach(x=>x.addEventListener('input',update));update();
+</script>
+</body>
+</html>
